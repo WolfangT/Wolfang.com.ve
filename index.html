@@ -13,61 +13,11 @@
       content="width=device-width, initial-scale=1, user-scalable=no"
     />
     <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="assets/css/language.css" />
     <link rel="shortcut icon" href="favicon.ico" />
-    <style>
-      /* ---- Language switcher ---- */
-      .lang-switch {
-        position: fixed;
-        top: 0.9em;
-        right: 0.9em;
-        z-index: 100000;
-        display: flex;
-        gap: 0.25em;
-        padding: 0.3em;
-        border-radius: 2em;
-        background: rgba(36, 41, 67, 0.75);
-        -webkit-backdrop-filter: blur(6px);
-        backdrop-filter: blur(6px);
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-      }
-      .lang-switch button {
-        cursor: pointer;
-        border: 0;
-        border-radius: 2em;
-        padding: 0.4em 0.85em;
-        margin: 0;
-        font-size: 0.75em;
-        font-weight: 600;
-        letter-spacing: 0.06em;
-        line-height: 1.4;
-        background: transparent;
-        color: #ffffff;
-        transition: background 0.2s ease, color 0.2s ease;
-      }
-      .lang-switch button:hover {
-        background: rgba(255, 255, 255, 0.18);
-      }
-      .lang-switch button.active {
-        background: #ffffff;
-        color: #242943;
-      }
-      .lang-switch button:focus-visible {
-        outline: 2px solid #ffffff;
-        outline-offset: 2px;
-      }
-
-      /* ---- CJK font fallback for the Chinese version ---- */
-      html[lang="zh-CN"] body,
-      html[lang="zh-CN"] input,
-      html[lang="zh-CN"] textarea,
-      html[lang="zh-CN"] button,
-      html[lang="zh-CN"] select {
-        font-family: "Source Sans Pro", "PingFang SC", "Hiragino Sans GB",
-          "Microsoft YaHei", "Noto Sans SC", "WenQuanYi Micro Hei", sans-serif;
-      }
-    </style>
   </head>
   <body class="is-preload">
+
     <!-- Language switcher -->
     <div class="lang-switch" role="group" aria-label="Language / Idioma / 语言">
       <button type="button" data-set-lang="en" title="English">EN</button>
@@ -129,7 +79,7 @@
     <section id="datasheet" class="main special">
       <div class="container">
         <span class="image fit primary"
-          ><img src="images/img01.jpg" alt=""
+          ><img src="images/img01.jpg" alt="" loading="lazy"
         /></span>
         <div class="content">
           <header class="major">
@@ -146,7 +96,7 @@
           </p>
           <h5 data-i18n="datasheet.schematicsTitle">Schematics</h5>
           <span class="image fit">
-            <img src="images/schematics.jpg" alt="schematics" />
+            <img src="images/schematics.jpg" alt="schematics" loading="lazy"/>
           </span>
           <div class="row">
             <div class="col-12 col-12-medium">
@@ -204,7 +154,7 @@
     <section id="reference" class="main special">
       <div class="container">
         <span class="image fit primary"
-          ><img src="images/img02.jpg" alt=""
+          ><img src="images/img02.jpg" alt="" loading="lazy"
         /></span>
         <div class="content">
           <header class="major">
@@ -283,7 +233,7 @@
     <section id="log" class="main special">
       <div class="container">
         <span class="image fit primary"
-          ><img src="images/img03.jpg" alt=""
+          ><img src="images/img03.jpg" alt="" loading="lazy"
         /></span>
         <div class="content">
           <header class="major">
@@ -292,7 +242,7 @@
 
           <div>
             <span class="image left">
-              <img src="images/gtotrainer_logo.png" alt="" />
+              <img src="images/gtotrainer_logo.png" alt="" loading="lazy"/>
             </span>
             <h3><a href="https://www.gtotrainer.com/">GTO Trainer</a></h3>
             <p data-i18n="log.gtoDesc">
@@ -305,7 +255,7 @@
           </div>
           <div class="12u">
             <span class="image fit"
-              ><img src="images/gtotrainer.png" alt=""
+              ><img src="images/gtotrainer.png" alt="" loading="lazy"
             /></span>
           </div>
 
@@ -322,13 +272,13 @@
           </div>
           <div class="12u">
             <span class="image fit"
-              ><img src="images/printer_1.png" alt=""
+              ><img src="images/printer_1.png" alt="" loading="lazy"
             /></span>
           </div>
 
           <div>
             <span class="image left">
-              <img src="images/sahm.ico" alt="" />
+              <img src="images/sahm.ico" alt="" loading="lazy"/>
             </span>
             <h3>SAHM</h3>
             <p data-i18n="log.sahmDesc">
@@ -341,13 +291,13 @@
           </div>
           <div class="12u">
             <span class="image fit"
-              ><img src="images/sahm01.jpg" alt=""
+              ><img src="images/sahm01.jpg" alt="" loading="lazy"
             /></span>
           </div>
 
           <div>
             <span class="image right">
-              <img src="images/scet.ico" alt="" />
+              <img src="images/scet.ico" alt="" loading="lazy"/>
             </span>
             <h3>SCET</h3>
             <p data-i18n="log.scetDesc">
@@ -360,13 +310,13 @@
           </div>
           <div class="12u">
             <span class="image fit"
-              ><img src="images/scet01.jpg" alt=""
+              ><img src="images/scet01.jpg" alt="" loading="lazy"
             /></span>
           </div>
 
           <div>
             <span class="image left">
-              <img src="images/calabozo.png" alt="" />
+              <img src="images/calabozo.png" alt="" loading="lazy"/>
             </span>
             <h3>
               <a href="http://www.newgrounds.com/portal/view/664563"
@@ -381,22 +331,22 @@
           <div class="row uniform 50%">
             <div class="12u">
               <span class="image fit"
-                ><img src="images/calabozo01.jpg" alt=""
+                ><img src="images/calabozo01.jpg" alt="" loading="lazy"
               /></span>
             </div>
             <div class="4u">
               <span class="image fit"
-                ><img src="images/calabozo03.jpg" alt=""
+                ><img src="images/calabozo03.jpg" alt="" loading="lazy"
               /></span>
             </div>
             <div class="4u">
               <span class="image fit"
-                ><img src="images/calabozo02.jpg" alt=""
+                ><img src="images/calabozo02.jpg" alt="" loading="lazy"
               /></span>
             </div>
             <div class="4u">
               <span class="image fit"
-                ><img src="images/calabozo04.jpg" alt=""
+                ><img src="images/calabozo04.jpg" alt="" loading="lazy"
               /></span>
             </div>
           </div>
