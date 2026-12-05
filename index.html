@@ -1,10 +1,10 @@
 <!doctype html>
 <!--
 	Highlights by HTML5 UP
-	html5up.net | @ajlkn
+	html5up.net | @ajkl
 	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 -->
-<html>
+<html lang="en">
   <head>
     <title>Wolfang Torres</title>
     <meta charset="utf-8" />
@@ -14,13 +14,72 @@
     />
     <link rel="stylesheet" href="assets/css/main.css" />
     <link rel="shortcut icon" href="favicon.ico" />
+    <style>
+      /* ---- Language switcher ---- */
+      .lang-switch {
+        position: fixed;
+        top: 0.9em;
+        right: 0.9em;
+        z-index: 100000;
+        display: flex;
+        gap: 0.25em;
+        padding: 0.3em;
+        border-radius: 2em;
+        background: rgba(36, 41, 67, 0.75);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+      }
+      .lang-switch button {
+        cursor: pointer;
+        border: 0;
+        border-radius: 2em;
+        padding: 0.4em 0.85em;
+        margin: 0;
+        font-size: 0.75em;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        line-height: 1.4;
+        background: transparent;
+        color: #ffffff;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+      .lang-switch button:hover {
+        background: rgba(255, 255, 255, 0.18);
+      }
+      .lang-switch button.active {
+        background: #ffffff;
+        color: #242943;
+      }
+      .lang-switch button:focus-visible {
+        outline: 2px solid #ffffff;
+        outline-offset: 2px;
+      }
+
+      /* ---- CJK font fallback for the Chinese version ---- */
+      html[lang="zh-CN"] body,
+      html[lang="zh-CN"] input,
+      html[lang="zh-CN"] textarea,
+      html[lang="zh-CN"] button,
+      html[lang="zh-CN"] select {
+        font-family: "Source Sans Pro", "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", "Noto Sans SC", "WenQuanYi Micro Hei", sans-serif;
+      }
+    </style>
   </head>
   <body class="is-preload">
+    <!-- Language switcher -->
+    <div class="lang-switch" role="group" aria-label="Language / Idioma / 语言">
+      <button type="button" data-set-lang="en" title="English">EN</button>
+      <button type="button" data-set-lang="es" title="Español">ES</button>
+      <button type="button" data-set-lang="zh" title="中文">中文</button>
+    </div>
+
     <!-- Header -->
     <section id="header">
       <header class="major">
         <h1>Wolfang Torres</h1>
-        <p>
+        <p data-i18n="header.tagline">
           Electrical Engineer, Freelancer Programmer, Mechatronics, Computer
           Networking
         </p>
@@ -28,15 +87,26 @@
       <div class="container">
         <ul class="actions special">
           <li>
-            <a href="#datasheet" class="button fit small special scrolly"
+            <a
+              href="#datasheet"
+              class="button fit small special scrolly"
+              data-i18n="header.btnDatasheet"
               >Datasheet</a
             >
           </li>
           <li>
-            <a href="#log" class="button fit small special scrolly">Log</a>
+            <a
+              href="#log"
+              class="button fit small special scrolly"
+              data-i18n="header.btnLog"
+              >Log</a
+            >
           </li>
           <li>
-            <a href="#footer" class="button fit small special scrolly"
+            <a
+              href="#footer"
+              class="button fit small special scrolly"
+              data-i18n="header.btnContact"
               >Contact</a
             >
           </li>
@@ -44,9 +114,7 @@
 
         <ul class="actions special">
           <li>
-            <a href="squash" class="button fit small special scrolly"
-              >Squash!</a
-            >
+            <a href="squash" class="button fit small special scrolly">Squash!</a>
           </li>
           <li>
             <a href="hskankicreator/" class="button fit small special scrolly"
@@ -65,10 +133,10 @@
         /></span>
         <div class="content">
           <header class="major">
-            <h2>Datasheet</h2>
+            <h2 data-i18n="datasheet.title">Datasheet</h2>
           </header>
-          <h5>Description</h5>
-          <p>
+          <h5 data-i18n="datasheet.descTitle">Description</h5>
+          <p data-i18n="datasheet.descBody">
             An Electrical Engineer, CCNA certificate, self-taught Freelancer
             Programmer, Mechatronics and 3D Printing enthusiast. Experienced in
             developing and shipping Web Apps and Administrative Software.
@@ -76,39 +144,55 @@
             in my workshop. You can also read my
             <a href="resume.pdf">Resume</a>.
           </p>
-          <h5>Schematics</h5>
+          <h5 data-i18n="datasheet.schematicsTitle">Schematics</h5>
           <span class="image fit">
             <img src="images/schematics.jpg" alt="schematics" />
           </span>
           <div class="row">
-            <div class="col-6173:7 col-12-medium">
-              <h5>Applications</h5>
+            <div class="col-12 col-12-medium">
+              <h5 data-i18n="datasheet.appsTitle">Applications</h5>
               <ul class="alt">
-                <li>Python lover, both in Desktop and Server</li>
-                <li>Web enthusiat, HTML, CSS, XML, XSL...</li>
-                <li>Games Dev. for Haxeflixel, AS3 and the like</li>
+                <li data-i18n="datasheet.app1">
+                  Python lover, both in Desktop and Server
+                </li>
+                <li data-i18n="datasheet.app2">
+                  Web enthusiat, HTML, CSS, XML, XSL...
+                </li>
+                <li data-i18n="datasheet.app3">
+                  Games Dev. for Haxeflixel, AS3 and the like
+                </li>
               </ul>
             </div>
-            <div class="col-6 col-12-medium">
-              <h5>Features</h5>
+            <div class="col-12 col-12-medium">
+              <h5 data-i18n="datasheet.featuresTitle">Features</h5>
               <ul>
-                <li>Fast and eager learner</li>
-                <li>Dedicated to solve problems in elegant way</li>
-                <li>Works well in teams</li>
-                <li>Full familiarity with git, jenkins, and others DevOps</li>
+                <li data-i18n="datasheet.feature1">Fast and eager learner</li>
+                <li data-i18n="datasheet.feature2">
+                  Dedicated to solve problems in elegant way
+                </li>
+                <li data-i18n="datasheet.feature3">Works well in teams</li>
+                <li data-i18n="datasheet.feature4">
+                  Full familiarity with git, jenkins, and others DevOps
+                </li>
               </ul>
             </div>
           </div>
           <div class="row">
             <div class="col-12 col-12-medium">
-              <h5>Extras</h5>
+              <h5 data-i18n="datasheet.extrasTitle">Extras</h5>
               <ul>
-                <li>
+                <li data-i18n="datasheet.extra1">
                   Electronics and Robotics, love to make stuff in my workshop
                 </li>
-                <li>Linux PowerUser, and general Open-Source lover</li>
-                <li>Have my own dedicated WebServer! (refurbished old pc)</li>
-                <li>Very Experienced in Networking, Cisco Certified CCNA</li>
+                <li data-i18n="datasheet.extra2">
+                  Linux PowerUser, and general Open-Source lover
+                </li>
+                <li data-i18n="datasheet.extra3">
+                  Have my own dedicated WebServer! (refurbished old pc)
+                </li>
+                <li data-i18n="datasheet.extra4">
+                  Very Experienced in Networking, Cisco Certified CCNA
+                </li>
               </ul>
             </div>
           </div>
@@ -124,57 +208,63 @@
         /></span>
         <div class="content">
           <header class="major">
-            <h2>Quick Reference Data</h2>
+            <h2 data-i18n="reference.title">Quick Reference Data</h2>
           </header>
           <ul class="icons-grid">
             <li>
               <span class="icon solid major fa-bolt"></span>
-              <h3>Electrical Engineer</h3>
+              <h3 data-i18n="reference.icon1">Electrical Engineer</h3>
             </li>
             <li>
               <span class="icon solid major fa-robot"></span>
-              <h3>Robotics and 3D Printing</h3>
+              <h3 data-i18n="reference.icon2">Robotics and 3D Printing</h3>
             </li>
             <li>
               <span class="icon solid major fa-code"></span>
-              <h3>Software Developer</h3>
+              <h3 data-i18n="reference.icon3">Software Developer</h3>
             </li>
             <li>
               <span class="icon solid major fa-server"></span>
-              <h3>DevOps and Sysadmin</h3>
+              <h3 data-i18n="reference.icon4">DevOps and Sysadmin</h3>
             </li>
           </ul>
           <div class="table-wrapper">
             <table>
               <thead>
                 <tr>
-                  <th>Parameter</th>
-                  <th>Value</th>
+                  <th data-i18n="reference.param">Parameter</th>
+                  <th data-i18n="reference.value">Value</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>Name</td>
+                  <td data-i18n="reference.nameLabel">Name</td>
                   <td>Wolfang Alfredo Torres González</td>
                 </tr>
                 <tr>
-                  <td>Birth Date</td>
-                  <td>May 25, 1995</td>
+                  <td data-i18n="reference.birthLabel">Birth Date</td>
+                  <td data-i18n="reference.birthValue">May 25, 1995</td>
                 </tr>
                 <tr>
-                  <td>Location</td>
-                  <td>Maracaibo, Zulia, Venezuela</td>
+                  <td data-i18n="reference.locationLabel">Location</td>
+                  <td data-i18n="reference.locationValue">
+                    Maracaibo, Zulia, Venezuela
+                  </td>
                 </tr>
                 <tr>
-                  <td>Time Settings</td>
-                  <td>VET: UTC-4:30, Available anytime</td>
+                  <td data-i18n="reference.timeLabel">Time Settings</td>
+                  <td data-i18n="reference.timeValue">
+                    VET: UT+8:00, Available anytime
+                  </td>
                 </tr>
                 <tr>
-                  <td>Languages</td>
-                  <td>Spanish, English, Portuguese (learning)</td>
+                  <td data-i18n="reference.langsLabel">Languages</td>
+                  <td data-i18n="reference.langsValue">
+                    Spanish, English, Chinese(HSK3), Portuguese (learning)
+                  </td>
                 </tr>
                 <tr>
-                  <td>Other Languages</td>
+                  <td data-i18n="reference.otherLangsLabel">Other Languages</td>
                   <td>
                     Python, HaxeFlixel, MySQL, HTML, CSS, JavaScript, XML, XSLT,
                     Django, Flask, React, Linux, Bluemix, Gnome, PostgreSQL, SQL
@@ -197,7 +287,7 @@
         /></span>
         <div class="content">
           <header class="major">
-            <h2>Log of Activities</h2>
+            <h2 data-i18n="log.title">Log of Activities</h2>
           </header>
 
           <div>
@@ -205,7 +295,7 @@
               <img src="images/gtotrainer_logo.png" alt="" />
             </span>
             <h3><a href="https://www.gtotrainer.com/">GTO Trainer</a></h3>
-            <p>
+            <p data-i18n="log.gtoDesc">
               Acted as the main developer, taking the role of Frontend and
               Backend developer, DevOps and SysAdmin, and also coordinated a
               small group (2-3) of developers, for a complex webapp geared
@@ -220,11 +310,10 @@
           </div>
 
           <div>
-            <!-- <span class="image left">
-								<img src="images/gtotrainer_logo.png" alt="" />
-							</span> -->
-            <h3>Development of Custom 3D Printer</h3>
-            <p>
+            <h3 data-i18n="log.printerTitle">
+              Development of Custom 3D Printer
+            </h3>
+            <p data-i18n="log.printerDesc">
               Designed and built a custom cartesian 3D printer (I3 style), using
               recycled and custom parts, running a custom version of the
               industry standard Marlin Firmware i modified to compile for an
@@ -242,7 +331,7 @@
               <img src="images/sahm.ico" alt="" />
             </span>
             <h3>SAHM</h3>
-            <p>
+            <p data-i18n="log.sahmDesc">
               A minimalist and simple to use system for the creation and
               administration of medical records, developed in Python3 and MySQL.
               It allow medical staff without familiarity with computers to
@@ -261,7 +350,7 @@
               <img src="images/scet.ico" alt="" />
             </span>
             <h3>SCET</h3>
-            <p>
+            <p data-i18n="log.scetDesc">
               A nice looking tool to control the workings of any kind of
               workshop, it can control incoming products for repair an
               maintenance, which technicians works on them, with tools and
@@ -284,7 +373,7 @@
                 >Calabozo</a
               >
             </h3>
-            <p>
+            <p data-i18n="log.calabozoDesc">
               A small flash game about being sad inside of a dungeon, build in a
               couple of days using AS3 and flixel.
             </p>
@@ -319,15 +408,27 @@
     <section id="footer">
       <div class="container">
         <header class="major">
-          <h2>Get in touch</h2>
+          <h2 data-i18n="footer.title">Get in touch</h2>
         </header>
         <form method="POST" action="https://formspree.io/f/mjvdgdov">
           <div class="row gtr-uniform">
             <div class="col-6 col-12-xsmall">
-              <input type="text" name="name" id="name" placeholder="Name" />
+              <input
+                type="text"
+                name="name"
+                id="name"
+                placeholder="Name"
+                data-i18n-placeholder="footer.namePlaceholder"
+              />
             </div>
             <div class="col-6 col-12-xsmall">
-              <input type="email" name="email" id="email" placeholder="Email" />
+              <input
+                type="email"
+                name="email"
+                id="email"
+                placeholder="Email"
+                data-i18n-placeholder="footer.emailPlaceholder"
+              />
             </div>
             <div class="col-12">
               <textarea
@@ -335,12 +436,18 @@
                 id="message"
                 placeholder="Message"
                 rows="4"
+                data-i18n-placeholder="footer.messagePlaceholder"
               ></textarea>
             </div>
             <div class="col-12">
               <ul class="actions special">
                 <li>
-                  <input type="submit" value="Send Message" class="primary" />
+                  <input
+                    type="submit"
+                    value="Send Message"
+                    class="primary"
+                    data-i18n-value="footer.send"
+                  />
                 </li>
               </ul>
             </div>
@@ -387,7 +494,9 @@
         </ul>
         <ul class="copyright">
           <li>&copy;2023 Wolfang Torres</li>
-          <li>Original design: <a href="http://html5up.net">HTML5 UP</a></li>
+          <li data-i18n="footer.credit">
+            Original design: <a href="http://html5up.net">HTML5 UP</a>
+          </li>
         </ul>
       </footer>
     </section>
@@ -400,5 +509,315 @@
     <script src="assets/js/breakpoints.min.js"></script>
     <script src="assets/js/util.js"></script>
     <script src="assets/js/main.js"></script>
+
+    <!-- i18n: English / Español / 中文 -->
+    <script>
+      (function () {
+        "use strict";
+
+        var translations = {
+          /* ============================ ENGLISH ============================ */
+          en: {
+            "header.tagline":
+              "Electrical Engineer, Freelancer Programmer, Mechatronics, Computer Networking",
+            "header.btnDatasheet": "Datasheet",
+            "header.btnLog": "Log",
+            "header.btnContact": "Contact",
+
+            "datasheet.title": "Datasheet",
+            "datasheet.descTitle": "Description",
+            "datasheet.descBody":
+              'An Electrical Engineer, CCNA certificate, self-taught Freelancer Programmer, Mechatronics and 3D Printing enthusiast. Experienced in developing and shipping Web Apps and Administrative Software. Passionate with writing Elegant Code and building Automatic Machines in my workshop. You can also read my <a href="resume.pdf">Resume</a>.',
+            "datasheet.schematicsTitle": "Schematics",
+            "datasheet.appsTitle": "Applications",
+            "datasheet.app1": "Python lover, both in Desktop and Server",
+            "datasheet.app2": "Web enthusiat, HTML, CSS, XML, XSL...",
+            "datasheet.app3": "Games Dev. for Haxeflixel, AS3 and the like",
+            "datasheet.featuresTitle": "Features",
+            "datasheet.feature1": "Fast and eager learner",
+            "datasheet.feature2":
+              "Dedicated to solve problems in elegant way",
+            "datasheet.feature3": "Works well in teams",
+            "datasheet.feature4":
+              "Full familiarity with git, jenkins, and others DevOps",
+            "datasheet.extrasTitle": "Extras",
+            "datasheet.extra1":
+              "Electronics and Robotics, love to make stuff in my workshop",
+            "datasheet.extra2":
+              "Linux PowerUser, and general Open-Source lover",
+            "datasheet.extra3":
+              "Have my own dedicated WebServer! (refurbished old pc)",
+            "datasheet.extra4":
+              "Very Experienced in Networking, Cisco Certified CCNA",
+
+            "reference.title": "Quick Reference Data",
+            "reference.icon1": "Electrical Engineer",
+            "reference.icon2": "Robotics and 3D Printing",
+            "reference.icon3": "Software Developer",
+            "reference.icon4": "DevOps and Sysadmin",
+            "reference.param": "Parameter",
+            "reference.value": "Value",
+            "reference.nameLabel": "Name",
+            "reference.birthLabel": "Birth Date",
+            "reference.birthValue": "May 25, 1995",
+            "reference.locationLabel": "Location",
+            "reference.locationValue": "Maracaibo, Zulia, Venezuela",
+            "reference.timeLabel": "Time Settings",
+            "reference.timeValue": "VET: UTC-4:30, Available anytime",
+            "reference.langsLabel": "Languages",
+            "reference.langsValue": "Spanish, English, Chinese(HSK3), Portuguese (learning)",
+            "reference.otherLangsLabel": "Other Languages",
+
+            "log.title": "Log of Activities",
+            "log.gtoDesc":
+              "Acted as the main developer, taking the role of Frontend and Backend developer, DevOps and SysAdmin, and also coordinated a small group (2-3) of developers, for a complex webapp geared toward providing access to training tools for professional poker players using a subscription based monetization model.",
+            "log.printerTitle": "Development of Custom 3D Printer",
+            "log.printerDesc":
+              "Designed and built a custom cartesian 3D printer (I3 style), using recycled and custom parts, running a custom version of the industry standard Marlin Firmware i modified to compile for an unsupported microprocessor (Atmega1281).",
+            "log.sahmDesc":
+              "A minimalist and simple to use system for the creation and administration of medical records, developed in Python3 and MySQL. It allow medical staff without familiarity with computers to easily read and store the medical information of their patients and print their indications.",
+            "log.scetDesc":
+              "A nice looking tool to control the workings of any kind of workshop, it can control incoming products for repair an maintenance, which technicians works on them, with tools and resources are used and where are they stored, developed in Python3 and MySQL.",
+            "log.calabozoDesc":
+              "A small flash game about being sad inside of a dungeon, build in a couple of days using AS3 and flixel.",
+
+            "footer.title": "Get in touch",
+            "footer.namePlaceholder": "Name",
+            "footer.emailPlaceholder": "Email",
+            "footer.messagePlaceholder": "Message",
+            "footer.send": "Send Message",
+            "footer.credit":
+              'Original design: <a href="http://html5up.net">HTML5 UP</a>'
+          },
+
+          /* ============================ ESPAÑOL ============================ */
+          es: {
+            "header.tagline":
+              "Ingeniero Eléctrico, Programador Freelance, Mecatrónica, Redes de Computadoras",
+            "header.btnDatasheet": "Ficha Técnica",
+            "header.btnLog": "Registro",
+            "header.btnContact": "Contacto",
+
+            "datasheet.title": "Ficha Técnica",
+            "datasheet.descTitle": "Descripción",
+            "datasheet.descBody":
+              'Un Ingeniero Eléctrico, certificado CCNA, Programador Freelance autodidacta, entusiasta de la Mecatrónica y la Impresión 3D. Con experiencia en el desarrollo y despliegue de Aplicaciones Web y Software Administrativo. Apasionado por escribir Código Elegante y construir Máquinas Automáticas en mi taller. También puedes leer mi <a href="resume.pdf">Currículum</a>.',
+            "datasheet.schematicsTitle": "Esquemas",
+            "datasheet.appsTitle": "Aplicaciones",
+            "datasheet.app1":
+              "Amante de Python, tanto en Escritorio como en Servidor",
+            "datasheet.app2": "Entusiasta de la Web, HTML, CSS, XML, XSL...",
+            "datasheet.app3":
+              "Desarrollo de Juegos para HaxeFlixel, AS3 y similares",
+            "datasheet.featuresTitle": "Características",
+            "datasheet.feature1": "Aprendiz rápido y entusiasta",
+            "datasheet.feature2":
+              "Dedicado a resolver problemas de manera elegante",
+            "datasheet.feature3": "Trabaja bien en equipo",
+            "datasheet.feature4":
+              "Total familiaridad con git, jenkins y otros DevOps",
+            "datasheet.extrasTitle": "Extras",
+            "datasheet.extra1":
+              "Electrónica y Robótica, me encanta hacer cosas en mi taller",
+            "datasheet.extra2":
+              "Usuario avanzado de Linux y amante del Código Abierto en general",
+            "datasheet.extra3":
+              "¡Tengo mi propio Servidor Web dedicado! (una PC vieja reacondicionada)",
+            "datasheet.extra4":
+              "Muy experimentado en Redes, Certificado Cisco CCNA",
+
+            "reference.title": "Datos de Referencia Rápida",
+            "reference.icon1": "Ingeniero Eléctrico",
+            "reference.icon2": "Robótica e Impresión 3D",
+            "reference.icon3": "Desarrollador de Software",
+            "reference.icon4": "DevOps y Sysadmin",
+            "reference.param": "Parámetro",
+            "reference.value": "Valor",
+            "reference.nameLabel": "Nombre",
+            "reference.birthLabel": "Fecha de Nacimiento",
+            "reference.birthValue": "25 de mayo de 1995",
+            "reference.locationLabel": "Ubicación",
+            "reference.locationValue": "Maracaibo, Zulia, Venezuela",
+            "reference.timeLabel": "Zona Horaria",
+            "reference.timeValue":
+              "VET: UTC+8, Disponible en cualquier momento",
+            "reference.langsLabel": "Idiomas",
+            "reference.langsValue":
+              "Español, Inglés, Chino(HSK3), Portugués (aprendiendo)",
+            "reference.otherLangsLabel": "Otros Lenguajes",
+
+            "log.title": "Registro de Actividades",
+            "log.gtoDesc":
+              "Actué como desarrollador principal, asumiendo el rol de desarrollador Frontend y Backend, DevOps y SysAdmin, y también coordiné un pequeño grupo (2-3) de desarrolladores, para una compleja aplicación web orientada a proporcionar acceso a herramientas de entrenamiento para jugadores profesionales de póker usando un modelo de monetización por suscripción.",
+            "log.printerTitle": "Desarrollo de Impresora 3D Personalizada",
+            "log.printerDesc":
+              "Diseñé y construí una impresora 3D cartesiana personalizada (estilo I3), usando piezas recicladas y personalizadas, ejecutando una versión personalizada del firmware estándar de la industria Marlin que modifiqué para compilar para un microprocesador no soportado (Atmega1281).",
+            "log.sahmDesc":
+              "Un sistema minimalista y fácil de usar para la creación y administración de historias clínicas, desarrollado en Python3 y MySQL. Permite al personal médico sin familiaridad con las computadoras leer y almacenar fácilmente la información médica de sus pacientes e imprimir sus indicaciones.",
+            "log.scetDesc":
+              "Una herramienta de agradable apariencia para controlar el funcionamiento de cualquier tipo de taller; puede controlar los productos entrantes para reparación y mantenimiento, qué técnicos trabajan en ellos, con qué herramientas y recursos se utilizan y dónde están almacenados, desarrollada en Python3 y MySQL.",
+            "log.calabozoDesc":
+              "Un pequeño juego flash sobre estar triste dentro de una mazmorra, construido en un par de días usando AS3 y flixel.",
+
+            "footer.title": "Ponte en contacto",
+            "footer.namePlaceholder": "Nombre",
+            "footer.emailPlaceholder": "Correo electrónico",
+            "footer.messagePlaceholder": "Mensaje",
+            "footer.send": "Enviar Mensaje",
+            "footer.credit":
+              'Diseño original: <a href="http://html5up.net">HTML5 UP</a>'
+          },
+
+          /* ============================= 中文 ============================= */
+          zh: {
+            "header.tagline":
+              "电气工程师 · 自由职业程序员 · 机电一体化 · 计算机网络",
+            "header.btnDatasheet": "技术档案",
+            "header.btnLog": "活动日志",
+            "header.btnContact": "联系方式",
+
+            "datasheet.title": "技术档案",
+            "datasheet.descTitle": "简介",
+            "datasheet.descBody":
+              '一名电气工程师，持有 CCNA 认证，自学成才的自由职业程序员，机电一体化与 3D 打印爱好者。在 Web 应用与管理软件的开发与交付方面经验丰富。热衷于编写优雅的代码，并在我的工作室里打造自动化机械。你也可以阅读我的<a href="resume.pdf">简历</a>。',
+            "datasheet.schematicsTitle": "原理图",
+            "datasheet.appsTitle": "应用领域",
+            "datasheet.app1": "热爱 Python，桌面端与服务器端皆是",
+            "datasheet.app2": "Web 爱好者，HTML、CSS、XML、XSL……",
+            "datasheet.app3": "为 HaxeFlixel、AS3 等开发游戏",
+            "datasheet.featuresTitle": "特点",
+            "datasheet.feature1": "学习快速且热情高涨",
+            "datasheet.feature2": "致力于以优雅的方式解决问题",
+            "datasheet.feature3": "良好的团队协作能力",
+            "datasheet.feature4": "熟悉 git、jenkins 及其他 DevOps 工具",
+            "datasheet.extrasTitle": "其他",
+            "datasheet.extra1": "电子学与机器人，喜欢在工作室里动手制作",
+            "datasheet.extra2": "Linux 高级用户，开源爱好者",
+            "datasheet.extra3": "拥有自己的专用 Web 服务器！（翻新的旧电脑）",
+            "datasheet.extra4": "网络经验丰富，Cisco 认证 CCNA",
+
+            "reference.title": "快速参考数据",
+            "reference.icon1": "电气工程师",
+            "reference.icon2": "机器人与 3D 打印",
+            "reference.icon3": "软件开发人员",
+            "reference.icon4": "DevOps 与系统管理",
+            "reference.param": "参数",
+            "reference.value": "值",
+            "reference.nameLabel": "姓名",
+            "reference.birthLabel": "出生日期",
+            "reference.birthValue": "1995 年 5 月 25 日",
+            "reference.locationLabel": "所在地",
+            "reference.locationValue": "委内瑞拉，苏利亚州，马拉开波",
+            "reference.timeLabel": "时区",
+            "reference.timeValue": "VET：UTC+8:00，随时可用",
+            "reference.langsLabel": "语言",
+            "reference.langsValue": "西班牙语、英语、汉语（HSK3），葡萄牙语（学习中）",
+            "reference.otherLangsLabel": "其他语言",
+
+            "log.title": "活动日志",
+            "log.gtoDesc":
+              "担任主要开发者，承担前端与后端开发、DevOps 和系统管理员的角色，并协调了一个 2-3 人的小型开发团队，开发一款复杂的 Web 应用，旨在通过订阅制商业模式为职业扑克玩家提供训练工具。",
+            "log.printerTitle": "定制 3D 打印机的开发",
+            "log.printerDesc":
+              "设计并搭建了一台定制的笛卡尔式 3D 打印机（I3 风格），使用回收零件与定制零件，运行我修改过的行业标准 Marlin 固件的定制版本，使其能够为不受支持的微处理器（Atmega1281）编译。",
+            "log.sahmDesc":
+              "一个简洁易用的病历创建与管理系统，使用 Python3 和 MySQL 开发。它让不熟悉电脑的医务人员能够轻松读取和保存患者的医疗信息，并打印医嘱。",
+            "log.scetDesc":
+              "一个外观精美的工具，用于控制任何类型车间的运作；它可以管理送修与维护的进厂产品、哪些技术员负责处理、使用了哪些工具和资源以及它们存放的位置，使用 Python3 和 MySQL 开发。",
+            "log.calabozoDesc":
+              "一款关于在地牢中感到悲伤的小型 Flash 游戏，使用 AS3 和 flixel 在几天内制作完成。",
+
+            "footer.title": "联系我",
+            "footer.namePlaceholder": "姓名",
+            "footer.emailPlaceholder": "电子邮件",
+            "footer.messagePlaceholder": "留言",
+            "footer.send": "发送消息",
+            "footer.credit":
+              '原始设计：<a href="http://html5up.net">HTML5 UP</a>'
+          }
+        };
+
+        var STORAGE_KEY = "preferred-lang";
+        var DEFAULT_LANG = "en";
+
+        function normalizeLang(code) {
+          if (!code) return null;
+          code = String(code).toLowerCase();
+          if (code.indexOf("zh") === 0) return "zh";
+          if (code.indexOf("es") === 0) return "es";
+          if (code.indexOf("en") === 0) return "en";
+          return null;
+        }
+
+        function applyLanguage(lang) {
+          lang = normalizeLang(lang) || DEFAULT_LANG;
+          var dict = translations[lang] || translations[DEFAULT_LANG];
+
+          /* <html lang="..."> — also drives the CJK font fallback */
+          document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+
+          /* Text / inline HTML */
+          var nodes = document.querySelectorAll("[data-i18n]");
+          for (var i = 0; i < nodes.length; i++) {
+            var key = nodes[i].getAttribute("data-i18n");
+            if (dict[key] !== undefined) nodes[i].innerHTML = dict[key];
+          }
+
+          /* Placeholders */
+          var ph = document.querySelectorAll("[data-i18n-placeholder]");
+          for (var j = 0; j < ph.length; j++) {
+            var pKey = ph[j].getAttribute("data-i18n-placeholder");
+            if (dict[pKey] !== undefined)
+              ph[j].setAttribute("placeholder", dict[pKey]);
+          }
+
+          /* Input values (submit buttons) */
+          var vals = document.querySelectorAll("[data-i18n-value]");
+          for (var k = 0; k < vals.length; k++) {
+            var vKey = vals[k].getAttribute("data-i18n-value");
+            if (dict[vKey] !== undefined)
+              vals[k].setAttribute("value", dict[vKey]);
+          }
+
+          /* Active state on the switcher */
+          var btns = document.querySelectorAll("[data-set-lang]");
+          for (var m = 0; m < btns.length; m++) {
+            var isActive = btns[m].getAttribute("data-set-lang") === lang;
+            btns[m].classList.toggle("active", isActive);
+            btns[m].setAttribute("aria-pressed", isActive ? "true" : "false");
+          }
+
+          try {
+            localStorage.setItem(STORAGE_KEY, lang);
+          } catch (e) {
+            /* storage unavailable — ignore */
+          }
+        }
+
+        /* Wire up the buttons */
+        var switches = document.querySelectorAll("[data-set-lang]");
+        for (var n = 0; n < switches.length; n++) {
+          switches[n].addEventListener("click", function () {
+            applyLanguage(this.getAttribute("data-set-lang"));
+          });
+        }
+
+        /* Initial language: saved choice > browser language > English */
+        var initial = null;
+        try {
+          initial = localStorage.getItem(STORAGE_KEY);
+        } catch (e) {
+          initial = null;
+        }
+        if (!normalizeLang(initial)) {
+          initial =
+            (navigator.languages && navigator.languages[0]) ||
+            navigator.language ||
+            navigator.userLanguage ||
+            DEFAULT_LANG;
+        }
+        applyLanguage(initial);
+      })();
+    </script>
   </body>
 </html>
